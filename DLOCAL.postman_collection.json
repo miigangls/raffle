@@ -1,0 +1,85 @@
+{
+	"info": {
+		"_postman_id": "da386726-070c-4358-a15b-7a5089faa690",
+		"name": "DLOCAL",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "11446859"
+	},
+	"item": [
+		{
+			"name": "POST ORDER",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer ",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"amount\": 10,\r\n    \"currency\" : \"USD\",\r\n    \"name\": \"Juan Urrego\",\r\n    \"email\": \"juanustudio@hotmail.com\",\r\n    \"success_url\":\"http://web.raffle.com/thanks?ref=1234512351235\",\r\n    \"back_url\":\"http://web.raffle.com/checkout\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://api-sbx.dlocalgo.com/v1/payments/",
+					"protocol": "https",
+					"host": [
+						"api-sbx",
+						"dlocalgo",
+						"com"
+					],
+					"path": [
+						"v1",
+						"payments",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GET ORDER",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer ",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://api-sbx.dlocalgo.com/v1/payments/DP-41439",
+					"protocol": "https",
+					"host": [
+						"api-sbx",
+						"dlocalgo",
+						"com"
+					],
+					"path": [
+						"v1",
+						"payments",
+						"DP-41439"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
