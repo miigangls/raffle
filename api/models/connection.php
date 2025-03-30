@@ -11,9 +11,9 @@ class Connection{
 	static public function infoDatabase(){
 
 		$infoDB = array(
-			"database" => "raffledb",
-			"user" => "root",
-			"pass" => ""
+			"database" => env_val('DB_NAME', 'raffledb'),
+			"user" => env_val('DB_USER', 'root'),
+			"pass" => env_val('DB_PASS', '')
 
 		);
 
@@ -27,7 +27,7 @@ class Connection{
 
 	static public function apikey(){
 
-		return "gsdfgdfhdsfhsdfgh4332465dfhdfgh34sdgsdfg345AFSGFghdrfh4";
+		return env_val('API_APIKEY');
 
 	}
 
@@ -53,7 +53,7 @@ class Connection{
 		try{
 
 			$link = new PDO(
-				"mysql:host=localhost;dbname=".Connection::infoDatabase()["database"],
+				"mysql:host=".env_val('DB_HOST', 'localhost').";dbname=".Connection::infoDatabase()["database"],
 				Connection::infoDatabase()["user"], 
 				Connection::infoDatabase()["pass"]
 			);

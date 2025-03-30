@@ -21,6 +21,26 @@ template/   Template HTML estático de referencia
 raffledb.sql Dump de la base de datos (14 tablas, datos de demo)
 ```
 
+## Configuración (.env)
+
+Las credenciales se leen desde un archivo `.env` en la raíz del proyecto (no está en el repo). Copia el ejemplo y rellena tus valores:
+
+```bash
+cp .env.example .env
+```
+
+Variables disponibles:
+
+| Variable | Descripción |
+|---|---|
+| `DB_HOST` `DB_NAME` `DB_USER` `DB_PASS` | Conexión a la base de datos |
+| `API_APIKEY` | Llave del header `Authorization` que web/cms envían a la API |
+| `JWT_SECRET` | Firma de los tokens de autenticación |
+| `PAYPAL_CLIENT_ID` `PAYPAL_CLIENT_SECRET` | PayPal sandbox |
+| `DLOCAL_API_KEY` `DLOCAL_SECRET_KEY` | D-Local sandbox |
+
+> El token de OpenAI del CMS se guarda en la base de datos (`admins.chatgpt_admin`), no en el `.env`.
+
 ## Ejecutar con Docker (recomendado)
 
 Requisitos: Docker y Docker Compose.
@@ -49,7 +69,7 @@ El panel CMS y la tienda usan los datos del dump. Consulta la tabla `admins` en 
 
 ## Notas
 
-- Las credenciales de **PayPal** y **D-Local** en `web/controllers/curl.controller.php` están vacías (placeholders): hay que rellenarlas con las llaves del sandbox para probar pagos reales.
-- El API usa una apikey de muestra en `api/models/connection.php` (header `Authorization`). Cambiarla en producción.
+- Las credenciales de **PayPal** y **D-Local** se configuran en el `.env` (vacías por defecto): hay que rellenarlas con las llaves del sandbox para probar pagos reales.
+- El API usa la apikey del `.env` (header `Authorization`). Cambiarla en producción.
 - La documentación de la API está en `api/Documentación-APIRESTFul.pdf` y las colecciones Postman en la raíz del repo.
 - Los correos usan PHPMailer con el remitente `noreply@rifamania.com` (configurar SMTP real en producción).

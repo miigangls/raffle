@@ -61,7 +61,7 @@ class PostController{
 
 					$token = Connection::jwt($response[0]->{"id_".$suffix}, $response[0]->{"email_".$suffix});
 
-					$jwt = JWT::encode($token, "dfhsdfg34dfchs4xgsrsdry46");
+					$jwt = JWT::encode($token, env_val('JWT_SECRET'));
 
 					/*=============================================
 					Actualizamos la base de datos con el Token del usuario
@@ -122,7 +122,7 @@ class PostController{
 
 					$token = Connection::jwt($response[0]->{"id_".$suffix}, $response[0]->{"email_".$suffix});
 
-					$jwt = JWT::encode($token, "dfhsdfg34dfchs4xgsrsdry46");
+					$jwt = JWT::encode($token, env_val('JWT_SECRET'));
 
 					/*=============================================
 					Actualizamos la base de datos con el Token del usuario
@@ -164,7 +164,7 @@ class PostController{
 
 				$token = Connection::jwt($response[0]->{"id_".$suffix}, $response[0]->{"email_".$suffix});
 
-				$jwt = JWT::encode($token, "dfhsdfg34dfchs4xgsrsdry46");				
+				$jwt = JWT::encode($token, env_val('JWT_SECRET'));				
 
 				$data = array(
 

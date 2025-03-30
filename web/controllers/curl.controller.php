@@ -21,7 +21,7 @@ class CurlController{
       CURLOPT_CUSTOMREQUEST => $method,
       CURLOPT_POSTFIELDS => $fields,
       CURLOPT_HTTPHEADER => array(
-        'Authorization: gsdfgdfhdsfhsdfgh4332465dfhdfgh34sdgsdfg345AFSGFghdrfh4'
+        'Authorization: '.env_val('API_APIKEY')
       ),
     ));
 
@@ -44,8 +44,8 @@ class CurlController{
     $endpoint = "https://api-m.sandbox.paypal.com/"; //TEST
     //$endpoint = "https://api-m.paypal.com/"; //LIVE
 
-    $clientID = ""; //TEST
-    $secretClient = ""; //TEST
+    $clientID = env_val('PAYPAL_CLIENT_ID'); //TEST
+    $secretClient = env_val('PAYPAL_CLIENT_SECRET'); //TEST
 
     // $clientID = ""; //LIVE
     // $secretClient = ""; //LIVE
@@ -120,8 +120,8 @@ class CurlController{
     $endpoint = "https://api-sbx.dlocalgo.com/"; //TEST
     // $endpoint = "https://api.dlocalgo.com/"; //LIVE
 
-    $apiKey = ""; //TEST
-    $secretKey = ""; //TEST
+    $apiKey = env_val('DLOCAL_API_KEY'); //TEST
+    $secretKey = env_val('DLOCAL_SECRET_KEY'); //TEST
 
     // $apiKey = ""; //LIVE
     // $secretKey = ""; //TLIVE

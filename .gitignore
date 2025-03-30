@@ -1,3 +1,6 @@
+# Variables de entorno (credenciales)
+.env
+
 # Base de datos demo (solo local, no se sube)
 raffledb.sql
 
