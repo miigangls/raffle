@@ -61,7 +61,7 @@ Levanta tres servicios:
 
 El dump `raffledb.sql` se importa automáticamente en el primer arranque (base `raffledb`, usuario `root` sin contraseña).
 
-> Los archivos `docker/`, `docker-compose.yml` y `raffledb.sql` están en `.gitignore`: son solo para correr el proyecto en local.
+> Los archivos `docker/`, `docker-compose.yml` y `.env` están en `.gitignore`: son solo para correr el proyecto en local. El dump `raffledb.sql` sí va en el repo para tener la base de datos de demo.
 
 ## Credenciales de demo
 

@@ -1,8 +1,6 @@
 # Variables de entorno (credenciales)
 .env
 
-# Base de datos demo (solo local, no se sube)
-raffledb.sql
 
 # Docker local (solo para correr el proyecto, no forma parte del historial)
 docker/
